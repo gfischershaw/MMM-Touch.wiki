@@ -1,12 +1,12 @@
-# Install
+## Install
 ```sh
 cd <YOUR_MAGIC_MIRROR_DIRECTORY>/modules
 git clone https://github.com/eouia/MMM-Touch
 ```
 
-# Configuration
+## Configuration
 
-## Simple
+### Simple
 For the test or just want to use default predefined commands only.
 ```js
 {
@@ -15,7 +15,7 @@ For the test or just want to use default predefined commands only.
 }
 ```
 
-## Details & Defaults
+### Details & Defaults
 > You don't need to use all these value. All these values are defined as default. Just pick up what you need then redefine in your config.js
 
 ```js
@@ -35,7 +35,7 @@ config: {
 }
 ```
 
-## gestureCommands
+### gestureCommands
 This module can have several `modes` for different situations.
 ```js
 gestureComands: {
@@ -67,7 +67,7 @@ With this example, you can emit `ARTICLE_NEXT` notification when you move 1 fing
 Your command would have 2 arguments - `commander`, `gesture`.
 You can learn how to change `mode`, and about `gesture` and `commander` arguments later.
 
-## command
+### command
 Each command would have this structure;
 ```js
 "GESTURE_FINGERS": callbackfunction (commander, gesture)
@@ -80,7 +80,7 @@ So, you can define your custom command for tapping 1 finger like this;
 },
 ```
 
-## argument : `commander`
+### argument : `commander`
 `commander` is a helper class object to do various actions in your command callback function.
 Here are what you do with `commander`
 - `commander.sendNotification(noti, payload)` : You can emit any notifications with this method.
@@ -116,7 +116,7 @@ commander.forceCommand("default", {gesture:"TAP", fingers:"1"})
 ```
 
 
-## argument : `gesture`
+### argument : `gesture`
 
 Here is the structure of `gesture` object. When your gesture `TAP1` is recognized, the `gesture` object will have properties similar with this.
 ```js
@@ -133,7 +133,7 @@ Here is the structure of `gesture` object. When your gesture `TAP1` is recognize
 Usually you don't need to care about this object. But If you want more detail conditions, use this. (For example, when you need a velocity of your gesture.)
 
 
-## onNotification
+### onNotification
 Sometimes you need to change mode by notification from other modules. You can use this feature for that purpose (of course, could be more than that)
 ```js
 onNotification: (commander, notification, payload, sender)=> {
@@ -147,3 +147,57 @@ onNotification: (commander, notification, payload, sender)=> {
   ...
 }
 ```
+
+## Notification
+You can control this module with `notification`.
+
+### **`TOUCH_USE_DISPLAY`** 
+- `payload:true|false` : To show/hide detected gestures on MM screen.
+```js
+this.sendNotification("TOUCH_USE_DISPLAY", false)
+```
+
+### **`TOUCH_GET_MODE`**
+- `payload: (mode)=>{}` : To get current mode with callback function.
+```js
+this.sendNotification("TOUCH_GET_MODE", (mode)=> {
+  console.log(mode)
+})
+```
+
+### **`TOUCH_SET_MODE`**
+- `payload: String` : To set mode with 
+```js
+this.sendNotification("TOUCH_SET_MODE, "default")
+```
+
+### **`TOUCH_REGISTER_COMMAND`**
+- `payload: {mode, gesture, callback}` : To register new command on runtime dynamically.
+```js
+this.sendNotification("TOUCH_REGISTER_COMMAND", {
+  mode: "default",
+  gesture: "PRESS_2",
+  func: (commander) => {
+    commander.shellExec("sudo shutdown now")
+  }
+})
+```
+
+### **`TOUCH_FORCE_COMMAND`**
+- `payload: {mode, gestureObject}` : To execute command by force 
+```js
+this.sendNotification("TOUCH_FORCE_COMMAND", {
+  mode: "default",
+  gestureObject: {
+    gesture: "TAP",
+    fingers: "1",
+  }
+}
+```
+
+### **`TOUCH_CANCEL`**
+To cancel the current gesture. (New gesture detection will be started after all fingers releasing.)
+```js
+this.sendNotification("TOUCH_CANCEL")
+```
+

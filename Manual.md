@@ -66,6 +66,30 @@ gestureCommands: {
 With this example, you can emit `ARTICLE_NEXT` notification when you move 1 finger to right on the touchscreen if current mode would be `for_newsfeed`.
 Your command would have 2 arguments - `commander`, `gesture`.
 You can learn how to change `mode`, and about `gesture` and `commander` arguments later.
+### Default `gestureCommands`
+```js
+gestureCommands: {
+  "default": {
+    "TAP_1": (commander) => {
+      commander.sendNotification("SHOW_ALERT", {
+        title: "TOUCH Test.",
+        timer: 3000,
+      })
+    },
+    "PRESS_1": (commander) => {
+      commander.getModules().forEach((m)=>{m.hide()})
+      commander.setMode("hidden")
+    }
+  },
+  "hidden": {
+    "PRESS_1": (commander) => {
+      commander.getModules().forEach((m)=>{m.show()})
+      commander.setMode("default")
+    }
+  }
+},
+``
+Default prepared gestures are `PRESS_1` for toggling to hide/show modules and `TAP_1` for testing alert.
 
 ### command
 Each command would have this structure;

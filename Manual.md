@@ -88,7 +88,7 @@ gestureCommands: {
     }
   }
 },
-``
+```
 Default prepared gestures are `PRESS_1` for toggling to hide/show modules and `TAP_1` for testing alert.
 
 ### command

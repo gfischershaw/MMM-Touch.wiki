@@ -31,7 +31,7 @@ config: {
   },
   defaultMode: "default", // default mode of commands sets on startup.
   gestureCommands: {}, // See next section.
-  onNotification: (noti, payload, sender, commander) => {} // Special command for when you need something on notification received. Usually don't mind this.
+  onNotification: () => {} // Special command for when you need something on notification received. Usually don't mind this.
 }
 ```
 

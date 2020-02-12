@@ -225,3 +225,17 @@ To cancel the current gesture. (New gesture detection will be started after all 
 this.sendNotification("TOUCH_CANCEL")
 ```
 
+
+## Possible issues
+> If you have some troubles, first set `debug:true` to get detail information. (In your front-end dev-console.)
+
+### `Tap` vs `Click`, event bubbling
+If finger-touch starts on some element that has already `onclick` event, Touch gesture will not starts. However, JS and HTML DOM are very sophisticated, there could be a possibility of unrecognition on complex DOM trees. If possible, to start touching on the empty area is recommended.
+
+There could be another possibility of event bubbling besides `onclick`. If happens, report me.
+
+### Rotate?
+I'm not good at Math. so my algorithm for determining `rotation` might be wrong. I can't calculate more than 2 fingers rotation. If anyone can deal, feel free to make PR.
+
+
+

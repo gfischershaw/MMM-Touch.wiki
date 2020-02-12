@@ -1,10 +1,10 @@
-## Install
+## I. Install
 ```sh
 cd <YOUR_MAGIC_MIRROR_DIRECTORY>/modules
 git clone https://github.com/eouia/MMM-Touch
 ```
 
-## Configuration
+## II. Configuration
 
 ### Simple
 For the test or just for default predefined commands only.
@@ -173,7 +173,7 @@ onNotification: (commander, notification, payload, sender)=> {
 }
 ```
 
-## Notification
+## III. Notification
 Other modules can control this module with `notification`.
 
 ### **`TOUCH_USE_DISPLAY`** 
@@ -227,7 +227,7 @@ this.sendNotification("TOUCH_CANCEL")
 ```
 
 
-## Possible issues
+## IV. Possible issues
 > If you have some troubles, first set `debug:true` to get detail information. (In your front-end dev-console.)
 
 ### `Tap` vs `Click`, event bubbling

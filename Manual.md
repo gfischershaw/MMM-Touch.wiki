@@ -228,8 +228,22 @@ To cancel the current gesture. (New gesture detection will be started after all 
 this.sendNotification("TOUCH_CANCEL")
 ```
 
+## IV. Gestures
+### `TAP` and `PRESS`
+- **`TAP`** : Since the first touch, when last releasing happens in 0.5s (defined in configuration) and fingers are traveling not so far, the `TAP` event will occur. 
+- **`PRESS`** : When you are pressing fingers for 3s (defined in configuration), even without releasing, the `PRESS` will occur. (like `power` button of electronic appliances). If you want to make `PRESS` event again, release fingers then do the gesture again. (not continuously)
 
-## IV. Possible issues
+### `SWIPE` and `MOVE`
+- **`SWIPE`** : Similar to `TAP`, but fingers are traveled and released in some distances(>50px) and time(<0.5s), `SWIPE` event will occur.
+- **`MOVE`** : Unlike `SWIPE`, Without releasing, `MOVE` events could occur. it is continuously. So, you can activate gesture `LEFT-LEFT-LEFT...` without finger releasing. It would be useful when you need continuous control like changing volume seamlessly.
+
+### `PINCH` and `ROTATE`
+- **`PINCH`** : Similar to `MOVE`. This is continuously recognizable. The average distance of traveling of each finger from centroid should be over the threshold value.
+- **`ROTATE`** : The same. Your 2 fingers would make a `vector`. The angle(degree) between your `start vector` and `end vector` should be over the threshold value. This is continuously recognizable without releasing also.
+
+
+
+## V. Possible issues
 > If you have some troubles, first set `debug:true` to get detail information. (In your front-end dev-console.)
 
 ### `Tap` vs `Click`, event bubbling

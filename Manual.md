@@ -151,6 +151,8 @@ Here is the structure of `gesture` object. When your gesture `TAP1` is recognize
   direction:"RIGHT",
   distance:0.45703125,
   duration:120.10000000009313,
+  target: HTMLDOMObject, // Which DOM touch starts
+  path: [HTMLDOMObject, HTMLDOMObject, ...],  // Deep HTML DOM Tree of target
   //pinchSum : 123.456, // on `PINCH`, this value will be included. This means the sum of distance of pinching fingers
   //degree : 23.45, // on `ROTATE`, this value will be included. This means the average degree of rotation of each finger.
 }
@@ -234,6 +236,9 @@ this.sendNotification("TOUCH_CANCEL")
 If finger-touch starts on some element that has already `onclick` event, Touch gesture will not starts. However, JS and HTML DOM are very sophisticated, there could be a possibility of unrecognition on complex DOM trees. If possible, to start touching on the empty area is recommended.
 
 There could be another possibility of event bubbling besides `onclick`. If happens, report me.
+
+### DOM refreshing issue
+Similar to the previous issue. If the `DOM`(module or element) where your touch starts is updated/removed during the movement, Gesture might be lost. So, start touching in a safe area (e.g: empty space).
 
 ### Rotate?
 I'm not good at Math. so my algorithm for determining `rotation` might be wrong. I can't calculate more than 2 fingers rotation. If anyone can deal, feel free to make PR.

@@ -7,7 +7,7 @@ git clone https://github.com/eouia/MMM-Touch
 ## Configuration
 
 ### Simple
-For the test or just want to use default predefined commands only.
+For the test or just for default predefined commands only.
 ```js
 {
   module: "MMM-Touch",
@@ -16,11 +16,11 @@ For the test or just want to use default predefined commands only.
 ```
 
 ### Details & Defaults
-> You don't need to use all these value. All these values are defined as default. Just pick up what you need then redefine in your config.js
+> You don't need to use all these values. All these values are defined as default. Just pick up what you need then redefine in your config.js
 
 ```js
 config: {
-  debug: false, // if set as true, it will show more detailed logs.
+  debug: false, // If set as true, it will show more detailed logs.
   useDisplay: true, // if you don't want to show current mode and command, set it to false. You can control this on runtime.
   threshold: {
     moment_ms: 1000 * 0.5, // TAP and SWIPE should be quicker than this.
@@ -31,12 +31,12 @@ config: {
   },
   defaultMode: "default", // default mode of commands sets on startup.
   gestureCommands: {}, // See next section.
-  onNotification: () => {} // Special command for when you need something on notification received. Usually don't mind this.
+  onNotification: () => {} // Special callback function for when you need something on notification received. Usually don't mind this.
 }
 ```
 
 ### gestureCommands
-This module can have several `modes` for different situations.
+This module can have several `modes` in different situations.
 ```js
 gestureComands: {
   "default": {
@@ -49,7 +49,7 @@ gestureComands: {
 }
 
 ```
-Each mode can have some gestures definition and what to do.
+Each mode can have some definition about gesture and what to do on its triggering.
 ```js
 gestureCommands: {
   "for_newsfeed": {
@@ -96,7 +96,7 @@ Each command would have this structure;
 ```js
 "GESTURE_FINGERS": callbackfunction (commander, gesture)
 ```
-So, you can define your custom command for tapping 1 finger like this;
+So, you can define your custom command for tapping with 1 finger, like this;
 ```js
 "TAP_1": (commander, gesture) => {
   console.log("tapping!")
@@ -106,7 +106,8 @@ So, you can define your custom command for tapping 1 finger like this;
 
 ### argument : `commander`
 `commander` is a helper class object to do various actions in your command callback function.
-Here are what you do with `commander`
+Here are what can you do with `commander`
+
 - `commander.sendNotification(noti, payload)` : You can emit any notifications with this method.
 ```js
 commander.setNotification("SHOW_ALERT", {title: "test"})
@@ -120,7 +121,7 @@ commander.shellExec("sudo reboot now")
 var module = commander.getModule("clock")
 module.hide()
 ```
-- `commander.getModules()` : All MM modules.
+- `commander.getModules()` : To get all MM modules.
 ```js
 var modules = commander.getModules()
 modules.forEach((module)=> {module.hide()})
@@ -142,7 +143,7 @@ commander.forceCommand("default", {gesture:"TAP", fingers:"1"})
 
 ### argument : `gesture`
 
-Here is the structure of `gesture` object. When your gesture `TAP1` is recognized, the `gesture` object will have properties similar with this.
+Here is the structure of `gesture` object. When your gesture `TAP1` is recognized, the `gesture` object will have properties similar to this.
 ```js
 {
   fingers:1,
@@ -154,7 +155,7 @@ Here is the structure of `gesture` object. When your gesture `TAP1` is recognize
   //degree : 23.45, // on `ROTATE`, this value will be included. This means the average degree of rotation of each finger.
 }
 ```
-Usually you don't need to care about this object. But If you want more detail conditions, use this. (For example, when you need a velocity of your gesture.)
+Usually, you don't need to care about this object. But to control more detail, For example, when you need a velocity of your gesture, you can use this object.
 
 
 ### onNotification
@@ -173,7 +174,7 @@ onNotification: (commander, notification, payload, sender)=> {
 ```
 
 ## Notification
-You can control this module with `notification`.
+Other modules can control this module with `notification`.
 
 ### **`TOUCH_USE_DISPLAY`** 
 - `payload:true|false` : To show/hide detected gestures on MM screen.
@@ -190,13 +191,13 @@ this.sendNotification("TOUCH_GET_MODE", (mode)=> {
 ```
 
 ### **`TOUCH_SET_MODE`**
-- `payload: String` : To set mode with 
+- `payload: String` : To set mode
 ```js
 this.sendNotification("TOUCH_SET_MODE, "default")
 ```
 
 ### **`TOUCH_REGISTER_COMMAND`**
-- `payload: {mode, gesture, callback}` : To register new command on runtime dynamically.
+- `payload: {mode, gesture, callback}` : To register new command on runtime dynamically
 ```js
 this.sendNotification("TOUCH_REGISTER_COMMAND", {
   mode: "default",

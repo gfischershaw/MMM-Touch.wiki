@@ -53,10 +53,10 @@ Each mode can have some definition about gesture and what to do on its triggerin
 ```js
 gestureCommands: {
   "for_newsfeed": {
-    "LEFT_1": (commander, gesture) {
+    "MOVE_LEFT_1": (commander, gesture) {
       commander.sendNotification("ARTICLE_PREVIOUS")
     },
-    "RIGHT_1": (commander, gesture) {
+    "MOVE_RIGHT_1": (commander, gesture) {
       commander.sendNotification("ARTICLE_NEXT")
     },
   },

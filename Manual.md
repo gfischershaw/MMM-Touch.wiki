@@ -34,13 +34,45 @@ config: {
     move_px: 50, // MOVE and SWIPE should go further than this.
     pinch_px: 50, // Average of traveling distance of each finger should be more than this for PINCH
     rotate_dg: 20, // Average rotating angle of each finger should be more than this for ROTATE
+    idle_ms: 30000, // Idle time (in milliseconds) after which the defined "onIdle" notification / callback function should be triggered
   },
   defaultMode: "default", // default mode of commands sets on startup.This can also be an array. When set to an array backwards compatibility
                           // for getMode() is turned off, providing a consistent return type.
+  onTouchStart: null, // special event on touch start - define a string for sending a custom notification or a function for a callback; f.e. onTouchStart: "TOUCH_ACTIVITY_NOTIFICATION"
+  onTouchEnd: null, // special event on touch end - define a string for sending a custom notification or a function for a callback
+  onIdle: null, // special event on "idle" - define a string for sending a custom notification or a function for a callback; see also: threshold.idle_ms for specifying the idle time
   gestureCommands: {}, // See next section.
   onNotification: () => {} // Special callback function for when you need something on notification received. Usually not needed.
 }
 ```
+
+### `onTouchStart` / `onTouchEnd`
+
+When a touch event is started / ended, we are able to send a system wide notification or execute a custom function with these config option.  
+Define a string for sending a notification. Define a function for doing what ever you want to. Some examples:
+
+```js
+// will send a TOUCH_ACTIVITY_STARTED notification
+onTouchStart: "TOUCH_ACTIVITY_STARTED",
+
+// will send a 500ms delayed MY_DELAYED_NOTI notification
+onTouchEnd: () => {
+  setTimeout(() => {
+    this.sendNotification('MY_DELAYED_NOTI', ...)
+  }, 500)
+}
+```
+
+### `onIdle`
+
+`onIdle` gives even more control. You can define a custom idle timeout via `config -> threshold -> idle_ms`.  
+When no touch activitiy was recorded for that time, a notification (if set to `string`) or function will be executed. This is useful f.e. if you want to trigger some "screensaver" mode from another module.
+
+```js
+// will send a TOUCH_IDLE_TRIGGERED notification
+onIdle: "TOUCH_IDLE_TRIGGERED",
+```
+
 
 ### gestureCommands
 A `mode` is typically a group of touch gestures all related to interacting with a type of module. For instance `newsfeed` responds to notifications to scroll back and forth in the feed, display a short article blurb, or the entire article itself, and so forth. Gestures can be defined for a mode which translate things like Swipe Left, Swipe Right, Double Tap, etc. into such notifications being sent. When the Touch module is set to that mode, either pro grammatically or by using `autoMode` (see below), those notifications will be sent.
@@ -263,6 +295,3 @@ Similar to the previous issue. If the `DOM`(module or element) where your touch 
 
 ### Rotate?
 I'm not good at Math. so my algorithm for determining `rotation` might be wrong. I can't calculate more than 2 fingers rotation. If anyone can deal, feel free to make PR.
-
-
-
